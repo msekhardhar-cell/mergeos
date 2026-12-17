@@ -2294,10 +2294,25 @@ test('evidenceRequiredFromEvent handles direct evidence array', () => {
   assert.deepEqual(result, ['security_review', 'test_output']);
 });
 
-test('evidenceRequiredFromEvent returns empty array for empty input', () => {
+test('evidenceRequiredFromEvent return empty array for empty input', () => {
   assert.deepEqual(evidenceRequiredFromEvent({}), []);
   assert.deepEqual(evidenceRequiredFromEvent(null), []);
   assert.deepEqual(evidenceRequiredFromEvent(undefined), []);
+});
+
+test('evidenceRequiredFromEvent handles nested envelopes', () => {
+  const cases = [
+    { payload: { evidence: ['a'] } },
+    { data: { task: { evidenceRequired: 'b' } } },
+    { data: { evidence_required: ['c'] } },
+    { task: { evidence: 'd' } },
+    { event: { evidenceRequired: ['e'] } },
+  ];
+  assert.deepEqual(evidenceRequiredFromEvent(cases[0]), ['a']);
+  assert.deepEqual(evidenceRequiredFromEvent(cases[1]), ['b']);
+  assert.deepEqual(evidenceRequiredFromEvent(cases[2]), ['c']);
+  assert.deepEqual(evidenceRequiredFromEvent(cases[3]), ['d']);
+  assert.deepEqual(evidenceRequiredFromEvent(cases[4]), ['e']);
 });
 
 test('hasEvidenceRequirement matches normalized requirements', () => {

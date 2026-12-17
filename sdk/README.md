@@ -180,7 +180,8 @@ if (hasEvidenceRequirement(event, 'security-review')) {
 }
 
 // Works with live-feed items, arrays, and comma-separated strings too
-const feedItem = { evidenceRequired: 'scan_output,deployment_url' };
+// Supported envelopes: payload, data.task, data, task, event
+const feedItem = { data: { task: { evidenceRequired: 'scan_output,deployment_url' } } };
 console.log(evidenceRequiredFromEvent(feedItem)); // ['scan_output', 'deployment_url']
 ```
 
